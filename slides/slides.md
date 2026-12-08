@@ -8,9 +8,8 @@ paginate: true
 
 ### Societal Impact of AI-Generated Human Videos
 
-**Alan Guedes** & **Dominic Lees**  
-University of Reading  
-Departments of Computer Science & Film, Theatre and Television  
+**Anonymous Author(s)**  
+Anonymized Institution  
 Target Venue: *Digital Society* (Springer Nature)
 
 ---
@@ -120,7 +119,7 @@ Target Venue: *Digital Society* (Springer Nature)
 - **Interactive Web Showcase (Zensical)**:
   - Complete video evaluation matrix across Anger, Encouragement, Gratefulness, and Joy.
   - Interactive playback speed controls, frame stepping, snapshot capture, and synchronized comparison.
-  - Hosted at: `https://alanlivio.github.io/paper-eval-genai-movie-characters`
+  - Hosted at: `https://magenta-crepe-43d98a.netlify.app`
 
 ---
 
