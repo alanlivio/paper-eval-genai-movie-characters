@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VIDEOS_DIR="${1:-../website/docs/videos}"
+VIDEOS_DIR="${1:-../docs/videos}"
 OUT_DIR="${2:-data/keyframes}"
 mkdir -p "$OUT_DIR"
 

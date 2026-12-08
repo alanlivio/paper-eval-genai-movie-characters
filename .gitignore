@@ -313,10 +313,14 @@ TSWLatexianTemp*
 
 # End of https://www.toptal.com/developers/gitignore/api/latex
 
-website/docs/main.pdf
-website/docs/slides/
-slides/site/
-website/site/
+docs/assets/pdfs/
+docs/slides/
+docs/main.pdf
+site/
+.cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
 paper/*.docx
 paper/paper.tar.gz
 

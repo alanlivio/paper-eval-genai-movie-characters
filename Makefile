@@ -1,43 +1,54 @@
 MAKEFLAGS += -s --no-print-directory
-export PATH := $(HOME)/.local/bin:$(PATH)
 .DEFAULT_GOAL := help
+export PATH := $(HOME)/.local/bin:$(PATH)
 
-.PHONY: help deps build serve test clean zip
+.PHONY: help deps test site latex slides serve clean format
 
 help:
 	@printf "%s\n" \
 		"Usage: make [target]" \
 		"" \
 		"Targets:" \
-		"  deps     Install dependencies across subprojects" \
-		"  serve    Serve the website locally" \
-		"  test     Run verification tests and builds" \
-		"  clean    Clean build artifacts across subprojects" \
-		"  zip      Create paper submission archive"
+		"  help     Display usage and descriptions for available targets" \
+		"  deps     Install project and website dependencies" \
+		"  test     Run repository and link integrity tests (pytest)" \
+		"  site     Build the project website (compiles LaTeX PDFs and slides first)" \
+		"  latex    Compile LaTeX documents and copy PDFs into docs/assets/pdfs/" \
+		"  slides   Build presentation slides and copy HTML to docs/slides/" \
+		"  serve    Build and serve website locally using Zensical" \
+		"  clean    Remove build artifacts" \
+		"  format   Format LaTeX sources using latexindent and Python code using black"
 
 deps:
+	python3 -m pip install zensical pytest --break-system-packages 2>/dev/null || pip install zensical pytest
 	which latexmk >/dev/null 2>&1 || (echo "latexmk not found" && exit 1)
 	npx --yes @marp-team/marp-cli --version >/dev/null 2>&1 || (echo "marp-cli not found" && exit 1)
 	which zensical >/dev/null 2>&1 || (echo "zensical not found" && exit 1)
 
-paper/main.pdf: paper/main.tex paper/references.bib
+test:
+	python3 -m pytest
+
+latex:
 	latexmk -pdf -synctex=1 -interaction=nonstopmode -cd paper/main.tex
+	mkdir -p docs/assets/pdfs
+	cp paper/main.pdf docs/assets/pdfs/main.pdf
 
-paper/letter.pdf: paper/letter.tex
-	latexmk -pdf -synctex=1 -interaction=nonstopmode -cd paper/letter.tex
+slides:
+	mkdir -p docs/slides/assets
+	cp -r slides/assets/* docs/slides/assets/ 2>/dev/null || true
+	npx --yes @marp-team/marp-cli slides/slides.md -o docs/slides/index.html
 
+site: latex slides
+	zensical build
 
-website/docs/main.pdf: paper/main.pdf
-	mkdir -p website/docs
-	cp paper/main.pdf website/docs/main.pdf
-	(cd website && zensical serve)
+serve: latex slides
+	zensical serve
 
-test: build
+format:
+	latexindent -w -s -m -c=/tmp/ -y="defaultIndent: '  '" paper/main.tex 2>/dev/null || true
+	python3 -m black -q . 2>/dev/null || true
 
 clean:
-	latexmk -C -cd paper/main.tex
-	latexmk -C -cd paper/letter.tex
-	rm -f paper/paper.tar.gz paper/*.docx
-
-zip: paper/main.pdf paper/letter.pdf
-	(cd paper && tar -czvf paper.tar.gz main.tex references.bib letter.tex sn-jnl.cls sn-basic.bst sn-mathphys-num.bst assets main.pdf letter.pdf)
+	latexmk -C -cd paper/main.tex 2>/dev/null || true
+	rm -f paper/*.spl paper/*.synctex.gz paper/paper.tar.gz paper/*.docx
+	rm -rf docs/slides docs/assets/pdfs docs/main.pdf site .cache .pytest_cache

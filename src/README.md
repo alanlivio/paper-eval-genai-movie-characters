@@ -46,7 +46,7 @@ To download the source clips, trim the 5-second benchmark segments, extract the 
 make extract-scenes
 ```
 
-Pre-extracted reference images and actor benchmark videos are also archived directly in `../website/docs/images/` and `../website/docs/videos/actor_*.mp4`.
+Pre-extracted reference images and actor benchmark videos are also archived directly in `../docs/images/` and `../docs/videos/actor_*.mp4`.
 
 ### Step 2: Replicate Model A (Runway Gen-3 Alpha)
 
@@ -56,7 +56,7 @@ Model A outputs were generated using Runway Gen-3 Alpha (Act-One audio/performan
 2. Configure your Runway API credentials in ComfyUI Settings.
 3. In the `LoadImage` node, select the scene reference image (`ref_anger.png`, `ref_encouragement.png`, `ref_joy.png`, or `ref_grateful.png`).
 4. In the Runway generation node, set the duration to `5` seconds, resolution to `1280:720`, and supply the corresponding scene prompt from `configs/scenes.json` (or drive via Runway Act-One using the trimmed actor clip `*_trimmed.mp4`).
-5. Pre-generated outputs for Model A are stored in `../website/docs/videos/Model_A_*.mp4`.
+5. Pre-generated outputs for Model A are stored in `../docs/videos/Model_A_*.mp4`.
 
 ### Step 3: Replicate Model B (HunyuanVideo-Avatar)
 
@@ -72,7 +72,7 @@ Model B outputs were generated using the open-source audio-driven Diffusion Tran
    - **Encouragement**: *"A weathered man stands firm under a gray sky, delivering an emotional, motivational speech. His body is tense but composed—shoulders squared, hands gesturing with restrained power. His face shows deep intensity—brows furrowed, eyes burning with resolve and compassion. He speaks with heartfelt conviction, urging strength and resilience despite life's hardships."*
    - **Joy**: *"A passionate teacher commands attention with piercing eye contact and assertive gestures. The room crackles with suppressed defiance and emotional intensity."*
    - **Gratitude**: *"A man speaks with tender, trembling voice. His body remains still as he is grounded by emotion. He is talking about how grateful he is with the moments he shared with his wife."*
-3. Pre-generated outputs for Model B are stored in `../website/docs/videos/Model_B_*.mp4`.
+3. Pre-generated outputs for Model B are stored in `../docs/videos/Model_B_*.mp4`.
 
 ### Step 4: Extract Comparison Keyframes and Inspect Ratings
 

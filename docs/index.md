@@ -11,9 +11,12 @@ authors:
     institution: Anonymous Institution
 conference: "Springer Nature Digital Society (2026)"
 links:
-  - name: Paper
-    url: main.pdf
+  - name: Pre-print
+    url: assets/pdfs/main.pdf
     icon: ri:file-pdf-2-line
+  - name: Slides
+    url: slides/index.html
+    icon: ri:slideshow-line
   - name: Paper & Web Source
     url: https://github.com/alanlivio/paper-eval-genai-movie-characters
     icon: ri:github-line

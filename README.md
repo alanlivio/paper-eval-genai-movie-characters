@@ -1,20 +1,25 @@
-# AI-Generated Human Avatars: Emotion Fidelity Evaluation and Societal Impacts
+# Emotion Fidelity Benchmark and Societal Impact of AI-Generated Human Videos
 
-Academic paper repository and accompanying dissemination artifacts for the research paper evaluating the emotional fidelity and societal impacts of Generative AI video avatars, targeting *AI & SOCIETY* (Springer Nature) Special Issue on Responsible Use of AI in Art Creation and Archival Practice.
+Academic paper repository and accompanying dissemination artifacts for the research paper evaluating the emotional fidelity and societal impacts of Generative AI video avatars, targeting Springer Nature's *Digital Society* (journal 44206).
 
 ## Structure
 
-- `paper/` — LaTeX source for the academic manuscript (Springer Nature `sn-jnl` format) and submission cover letter.
-- `website/` — Project dissemination website built with Zensical.
+- `paper/` — LaTeX source for the academic manuscript (Springer Nature `sn-jnl` format) and figure assets in `paper/assets/`.
+- `slides/` — Presentation slides built with Marp (`slides/slides.md` and `slides/assets/`).
+- `docs/` — Project dissemination website built with Zensical.
 - `src/` — Source code, ComfyUI workflows, model configurations, and scripts to replicate the benchmark experiments.
+- `zensical.toml` — Zensical configuration file at the repository root.
 
 ## Usage
 
 Refer to `make help` at [Makefile](Makefile) to inspect all available workflow targets:
 
-- `make deps` — Install subproject dependencies.
-- `make build` — Compile paper, presentation slides, and static website.
-- `make serve` — Preview the project website locally.
-- `make test` — Verify build integrity across all subprojects.
-- `make clean` — Clean generated build artifacts across subprojects.
-- `make zip` — Generate a zip archive of the LaTeX paper source.
+- `make help` — Display usage and descriptions for available targets.
+- `make deps` — Install project and website dependencies.
+- `make test` — Run repository and link integrity tests (`pytest`).
+- `make site` — Compile paper, presentation slides, and static website.
+- `make latex` — Compile LaTeX manuscript and copy PDF into `docs/assets/pdfs/`.
+- `make slides` — Build presentation slides and copy HTML to `docs/slides/`.
+- `make serve` — Build and serve the project website locally.
+- `make clean` — Clean generated build artifacts.
+- `make format` — Format LaTeX sources and Python code.
