@@ -13,8 +13,8 @@ help:
 		"  deps        Install project and website dependencies" \
 		"  test        Run repository and link integrity tests (pytest)" \
 		"  site        Build the project website (compiles LaTeX PDF first)" \
-		"  latex       Compile LaTeX documents and copy PDFs into docs/assets/pdfs/" \
-		"  submission  Build paper PDF and package submission archive (paper/submission.zip)" \
+		"  latex       Compile named (main.pdf) and anonymised (main_anonymized.pdf) PDFs" \
+		"  submission  Build both PDFs and package submission archive (paper/submission.zip)" \
 		"  serve       Build and serve website locally using Zensical" \
 		"  clean       Remove build artifacts" \
 		"  format      Format LaTeX sources using latexindent and Python code using black"
@@ -29,12 +29,13 @@ test:
 
 latex:
 	latexmk -pdf -synctex=1 -interaction=nonstopmode -cd paper/main.tex
+	latexmk -pdf -synctex=1 -interaction=nonstopmode -jobname=main_anonymized -usepretex="\def\ANONYMISED{}" -cd paper/main.tex
 	mkdir -p docs/assets/pdfs
-	cp paper/main.pdf docs/assets/pdfs/main.pdf
+	cp paper/main_anonymized.pdf docs/assets/pdfs/main.pdf
 
 submission: latex
 	rm -f paper/submission.zip
-	cd paper && python3 -m zipfile -c submission.zip main.pdf main.tex references.bib main.bbl interact.cls tfcad.bst assets/
+	cd paper && python3 -m zipfile -c submission.zip main.pdf main_anonymized.pdf main.tex references.bib main.bbl interact.cls tfcad.bst assets/
 
 site: latex
 	zensical build
@@ -48,5 +49,6 @@ format:
 
 clean:
 	latexmk -C -cd paper/main.tex 2>/dev/null || true
-	rm -f paper/*.spl paper/*.synctex.gz paper/paper.tar.gz paper/submission.zip paper/*.docx
+	latexmk -C -jobname=main_anonymized -cd paper/main.tex 2>/dev/null || true
+	rm -f paper/*.spl paper/*.synctex.gz paper/paper.tar.gz paper/submission.zip paper/*.docx paper/main_anonymized.*
 	rm -rf docs/assets/pdfs docs/main.pdf site .cache .pytest_cache
