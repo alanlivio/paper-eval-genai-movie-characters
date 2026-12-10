@@ -11,9 +11,6 @@ links:
   - name: Pre-print
     url: assets/pdfs/main.pdf
     icon: ri:file-pdf-2-line
-  - name: Slides
-    url: slides/index.html
-    icon: ri:slideshow-line
 ---
 
 ## Abstract

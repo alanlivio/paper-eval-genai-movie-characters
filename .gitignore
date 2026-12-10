@@ -314,7 +314,6 @@ TSWLatexianTemp*
 # End of https://www.toptal.com/developers/gitignore/api/latex
 
 docs/assets/pdfs/
-docs/slides/
 docs/main.pdf
 site/
 .cache/
@@ -323,4 +322,5 @@ __pycache__/
 *.py[cod]
 paper/*.docx
 paper/paper.tar.gz
+paper/submission.zip
 

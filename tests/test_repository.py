@@ -9,7 +9,6 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_paper_structure_files_exist():
     assert (ROOT / "paper" / "main.tex").is_file()
     assert (ROOT / "paper" / "references.bib").is_file()
-    assert (ROOT / "slides" / "slides.md").is_file()
     assert (ROOT / "docs" / "index.md").is_file()
     assert (ROOT / "zensical.toml").is_file()
     assert (ROOT / "Makefile").is_file()
