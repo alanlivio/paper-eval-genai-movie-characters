@@ -320,6 +320,7 @@ site/
 .pytest_cache/
 __pycache__/
 *.py[cod]
+paper/*.pdf
 paper/*.docx
 paper/paper.tar.gz
 paper/submission.zip
