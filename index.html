@@ -334,6 +334,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#software-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Software Configuration
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Software Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#model-versions-and-runtime-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Model Versions and Runtime Parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scene-prompts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scene Prompts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bibtex-citation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -463,6 +502,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#software-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Software Configuration
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Software Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#model-versions-and-runtime-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Model Versions and Runtime Parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scene-prompts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scene Prompts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bibtex-citation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -527,17 +605,6 @@
         </svg>
         
         <span>Pre-print</span>
-      </a>
-      
-      <a class="academic-link-btn" href="slides/index.html">
-        
-        <svg class="link-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"
-          fill="currentColor">
-          <path
-            d="M13 21V23H11V21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H13ZM4 5V19H20V5H4ZM10 7.5L16 12L10 16.5V7.5Z" />
-        </svg>
-        
-        <span>Slides</span>
       </a>
       
     </div>
@@ -704,6 +771,78 @@
 </table>
 </div>
 
+<h2 id="software-configuration">Software Configuration<a class="headerlink" href="#software-configuration" title="Permanent link">&para;</a></h2>
+<p>All local open-source generation trials and workflow orchestrations were executed on identical workstations equipped with an <strong>AMD Ryzen 9 5900X</strong> CPU, <strong>64 GB DDR4 RAM</strong>, and an <strong>NVIDIA GeForce RTX 4090 (24 GB VRAM)</strong> GPU.</p>
+<h3 id="model-versions-and-runtime-parameters">Model Versions and Runtime Parameters<a class="headerlink" href="#model-versions-and-runtime-parameters" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Property</th>
+<th style="text-align: left;">Model A (Runway)</th>
+<th style="text-align: left;">Model B (HunyuanVideo-Avatar)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Model / Version</strong></td>
+<td style="text-align: left;">Runway Gen-3 Alpha (Act-One / Image-to-Video API; ComfyUI API node <code>RunwayImageToVideoNodeGen4</code>)</td>
+<td style="text-align: left;">HunyuanVideo-Avatar (open-source audio-driven Diffusion Transformer)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Access / Auditability</strong></td>
+<td style="text-align: left;">Proprietary commercial cloud API</td>
+<td style="text-align: left;">Open-source auditable weights and latent pipeline</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Software Stack</strong></td>
+<td style="text-align: left;">ComfyUI (Frontend <code>v1.21.0</code>, workflow schema <code>0.4</code>)</td>
+<td style="text-align: left;">Wan2GP / ComfyUI (<code>v1.21.0</code>), <code>ffmpeg</code>, <code>yt-dlp</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Configuration File</strong></td>
+<td style="text-align: left;"><code>src/workflows/comfyui/runwayml_api_workflow.json</code></td>
+<td style="text-align: left;"><code>src/configs/hunyuan_avatar_settings.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Generation Parameters</strong></td>
+<td style="text-align: left;">Cloud API I2V / Act-One driving (<code>1280x720</code> API workflow preset, <code>seed: randomize</code>)</td>
+<td style="text-align: left;"><code>resolution: 832x480</code>, <code>video_length: 129</code> frames, <code>num_inference_steps: 30</code> (Flow Matching ODE), <code>guidance_scale: 7.5</code>, <code>embedded_guidance_scale: 6.0</code>, <code>flow_shift: 5</code>, <code>skip_steps_multiplier: 1.5</code> (<code>start: 25%</code>), <code>video_prompt_type: "I"</code>, <code>seed: -1</code>, <code>slg_switch: 0</code>, <code>RIFLEx_setting: 0</code>, no LoRAs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Exported Video Stream</strong></td>
+<td style="text-align: left;">H.264 / AAC, <code>1920x1080</code> at <code>30 fps</code></td>
+<td style="text-align: left;">H.264 / AAC, <code>1776x1080</code> at <code>25 fps</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="scene-prompts">Scene Prompts<a class="headerlink" href="#scene-prompts" title="Permanent link">&para;</a></h3>
+<p>The following text prompts were used for each evaluated emotion category:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Emotion</th>
+<th style="text-align: left;">Prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Anger</strong><br>Jack Nicholson (<em>A Few Good Men</em>, 1992)</td>
+<td style="text-align: left;"><em>"A high-stakes courtroom showdown. The older officer erupts in fury: face red, veins bulging, fists clenched, shouting with righteous indignation. The tension is electric, the room frozen, as truth crashes down with explosive force."</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Joy</strong><br>Robin Williams (<em>Dead Poets Society</em>, 1989)</td>
+<td style="text-align: left;"><em>"A passionate teacher commands attention with piercing eye contact and assertive gestures. The room crackles with suppressed defiance and emotional intensity."</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Encouragement</strong><br>Sylvester Stallone (<em>Rocky Balboa</em>, 2006)</td>
+<td style="text-align: left;"><em>"A weathered man stands firm under a gray sky, delivering an emotional, motivational speech. His body is tense but composed: shoulders squared, hands gesturing with restrained power. His face shows deep intensity: brows furrowed, eyes burning with resolve and compassion. He speaks with heartfelt conviction, urging strength and resilience despite life's hardships."</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gratitude</strong><br>Robin Williams &amp; Matt Damon (<em>Good Will Hunting</em>, 1997)</td>
+<td style="text-align: left;"><em>"A man speaks with tender, trembling voice. His body remains still as he is grounded by emotion. He is talking about how grateful he is with the moments he shared with his wife."</em></td>
+</tr>
+</tbody>
+</table>
 <h2 id="bibtex-citation">BibTeX Citation<a class="headerlink" href="#bibtex-citation" title="Permanent link">&para;</a></h2>
 <div class="language-bibtex highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nc">@article</span><span class="p">{</span><span class="nl">anonymous2026emotionfidelity</span><span class="p">,</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="na">title</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{Emotion Fidelity in AI-Generated Human Avatars: Evaluation and Societal Impacts}</span><span class="p">,</span>
